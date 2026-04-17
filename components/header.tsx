@@ -3,12 +3,11 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X, Building2 } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [imageError, setImageError] = useState(false)
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -26,29 +25,25 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm">
         <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-3 md:px-8">
-          {/* Logo - No green background */}
+          {/* Logo - Runwal Realty */}
           <Link href="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-xl overflow-hidden shadow-sm bg-gray-50">
-              {!imageError ? (
-                <div className="relative h-full w-full">
-                  <Image
-                    src="/images/brigade-logo.jpg"
-                    alt="Brigade Group Logo"
-                    fill
-                    className="object-cover p-1"
-                    onError={() => setImageError(true)}
-                  />
-                </div>
-              ) : (
-                <Building2 className="h-6 w-6 md:h-7 md:w-7 text-gray-600" />
-              )}
+            {/* Logo Image - Larger */}
+            <div className="relative h-12 w-12 md:h-14 md:w-14">
+              <Image
+                src="/images/runwal-realty.jpg"
+                alt="Runwal Realty Logo"
+                fill
+                className="object-contain"
+                sizes="(max-width: 768px) 48px, 56px"
+                priority
+              />
             </div>
             <div className="flex flex-col">
-              <span className="font-mono text-sm md:text-base font-bold leading-tight text-gray-900 group-hover:text-green-700 transition-colors">
-                Brigade Activity Tracker
+              <span className="font-mono text-sm md:text-base font-bold leading-tight text-gray-900 group-hover:text-gray-700 transition-colors">
+                Runwal Realty
               </span>
-              <span className="text-[8px] md:text-[10px] leading-tight text-gray-500">
-                Sustainable Living | Brigade Group
+              <span className="text-[10px] md:text-xs leading-tight text-gray-500">
+                Eco-Club Tracker
               </span>
             </div>
           </Link>
@@ -57,25 +52,25 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-1">
             <Link
               href="/"
-              className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-green-700"
+              className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 min-h-11 inline-flex items-center"
             >
               Home
             </Link>
             <Link
-              href="/brigade-dashboard"
-              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-green-700"
+              href="/runwal-dashboard"
+              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 min-h-11 inline-flex items-center"
             >
               Dashboard
             </Link>
             <Link
               href="/admin"
-              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-green-700"
+              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 min-h-11 inline-flex items-center"
             >
               Admin
             </Link>
             <Link
               href="/reports"
-              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-green-700"
+              className="rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 min-h-11 inline-flex items-center"
             >
               Reports
             </Link>
@@ -86,14 +81,14 @@ export function Header() {
             <Button variant="outline" size="sm" asChild>
               <Link href="/login?type=resident">Project Login</Link>
             </Button>
-            <Button size="sm" className="bg-gradient-to-r from-green-700 to-green-800 hover:from-green-800 hover:to-green-900" asChild>
+            <Button size="sm" className="bg-gray-800 hover:bg-gray-900 text-white" asChild>
               <Link href="/login?type=officer">Officer Login</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 md:hidden"
+            className="flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 md:hidden min-h-11 min-w-11"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -105,33 +100,33 @@ export function Header() {
       {/* Mobile Overlay Menu */}
       {menuOpen && (
         <div className="fixed inset-x-0 top-16 z-40 md:hidden">
-          <div className="bg-white shadow-xl border-b border-gray-200 animate-in slide-in-from-top duration-200">
+          <div className="bg-white shadow-xl border-b border-gray-200">
             <div className="px-4 py-3">
               <nav className="flex flex-col gap-1">
                 <Link
                   href="/"
-                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-700 hover:bg-green-50 hover:text-green-700 transition-colors"
+                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors min-h-11 flex items-center"
                   onClick={() => setMenuOpen(false)}
                 >
                   Home
                 </Link>
                 <Link
-                  href="/brigade-dashboard"
-                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-green-50 hover:text-green-700 transition-colors"
+                  href="/runwal-dashboard"
+                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors min-h-11 flex items-center"
                   onClick={() => setMenuOpen(false)}
                 >
                   Dashboard
                 </Link>
                 <Link
                   href="/admin"
-                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-green-50 hover:text-green-700 transition-colors"
+                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors min-h-11 flex items-center"
                   onClick={() => setMenuOpen(false)}
                 >
                   Admin
                 </Link>
                 <Link
                   href="/reports"
-                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-green-50 hover:text-green-700 transition-colors"
+                  className="rounded-lg px-4 py-3 text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors min-h-11 flex items-center"
                   onClick={() => setMenuOpen(false)}
                 >
                   Reports
@@ -141,15 +136,15 @@ export function Header() {
               <div className="mt-3 flex flex-col gap-2">
                 <Button 
                   variant="outline" 
-                  className="w-full" 
+                  className="w-full min-h-11" 
                   asChild
                 >
                   <Link href="/login?type=resident" onClick={() => setMenuOpen(false)}>
-                    Project Login
+                    Projects Login
                   </Link>
                 </Button>
                 <Button 
-                  className="w-full bg-gradient-to-r from-green-700 to-green-800 hover:from-green-800 hover:to-green-900" 
+                  className="w-full bg-gray-800 hover:bg-gray-900 text-white min-h-11" 
                   asChild
                 >
                   <Link href="/login?type=officer" onClick={() => setMenuOpen(false)}>

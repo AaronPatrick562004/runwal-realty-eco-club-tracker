@@ -6,8 +6,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  output: 'export',  // This creates the 'out' folder
   trailingSlash: true,
+  // Explicitly disable Turbopack
+  turbopack: false,
 }
 
 export default nextConfig

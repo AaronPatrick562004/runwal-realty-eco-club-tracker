@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Building2, LogIn, User, Shield } from "lucide-react"
+import { LogIn, User, Shield } from "lucide-react"
 
 export default function LoginContent() {
   const router = useRouter()
@@ -35,7 +36,7 @@ export default function LoginContent() {
     // Simulate API call
     setTimeout(() => {
       if (userType === "resident") {
-        router.push("/brigade-dashboard")
+        router.push("/runwal-dashboard")
       } else {
         router.push("/admin")
       }
@@ -49,14 +50,20 @@ export default function LoginContent() {
       <main className="flex items-center justify-center px-4 py-8 sm:py-12 md:py-16">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
-              <Building2 className="h-7 w-7 text-green-700" />
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gray-100">
+              <Image
+                src="/images/runwal-realty.jpg"
+                alt="Runwal Realty Logo"
+                width={40}
+                height={40}
+                className="object-contain"
+              />
             </div>
             <CardTitle className="text-2xl font-bold text-gray-900">
-              Brigade Eco-Club
+              Runwal Realty Activity Tracker
             </CardTitle>
             <p className="mt-2 text-sm text-gray-600">
-              Sign in to access your dashboard
+              Sign in to access your eco-club dashboard
             </p>
           </CardHeader>
           <CardContent>
@@ -70,13 +77,13 @@ export default function LoginContent() {
                     onClick={() => setUserType("resident")}
                     className={`flex flex-col items-center gap-2 rounded-lg border p-3 transition-all ${
                       userType === "resident"
-                        ? "border-green-600 bg-green-50 ring-2 ring-green-600/20"
+                        ? "border-gray-600 bg-gray-50 ring-2 ring-gray-600/20"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
-                    <User className={`h-5 w-5 ${userType === "resident" ? "text-green-700" : "text-gray-500"}`} />
-                    <span className={`text-sm font-medium ${userType === "resident" ? "text-green-700" : "text-gray-700"}`}>
-                      Resident
+                    <User className={`h-5 w-5 ${userType === "resident" ? "text-gray-700" : "text-gray-500"}`} />
+                    <span className={`text-sm font-medium ${userType === "resident" ? "text-gray-700" : "text-gray-700"}`}>
+                      Project Login
                     </span>
                     <span className="text-[10px] text-gray-500">Project Dashboard</span>
                   </button>
@@ -85,13 +92,13 @@ export default function LoginContent() {
                     onClick={() => setUserType("officer")}
                     className={`flex flex-col items-center gap-2 rounded-lg border p-3 transition-all ${
                       userType === "officer"
-                        ? "border-green-600 bg-green-50 ring-2 ring-green-600/20"
+                        ? "border-gray-600 bg-gray-50 ring-2 ring-gray-600/20"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
-                    <Shield className={`h-5 w-5 ${userType === "officer" ? "text-green-700" : "text-gray-500"}`} />
-                    <span className={`text-sm font-medium ${userType === "officer" ? "text-green-700" : "text-gray-700"}`}>
-                      Officer
+                    <Shield className={`h-5 w-5 ${userType === "officer" ? "text-gray-700" : "text-gray-500"}`} />
+                    <span className={`text-sm font-medium ${userType === "officer" ? "text-gray-700" : "text-gray-700"}`}>
+                      Officer Login
                     </span>
                     <span className="text-[10px] text-gray-500">Admin Dashboard</span>
                   </button>
@@ -104,7 +111,7 @@ export default function LoginContent() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder={userType === "resident" ? "resident@brigade.com" : "officer@brigade.gov.in"}
+                  placeholder={userType === "resident" ? "project@runwalrealty.com" : "officer@runwalrealty.com"}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -135,7 +142,7 @@ export default function LoginContent() {
               {/* Submit Button */}
               <Button 
                 type="submit" 
-                className="w-full bg-green-700 hover:bg-green-800 h-10"
+                className="w-full bg-gray-800 hover:bg-gray-900 h-10"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -146,7 +153,7 @@ export default function LoginContent() {
                 ) : (
                   <>
                     <LogIn className="mr-2 h-4 w-4" />
-                    Sign In as {userType === "resident" ? "Resident" : "Officer"}
+                    Sign In as {userType === "resident" ? "Project Member" : "Program Officer"}
                   </>
                 )}
               </Button>
@@ -159,15 +166,15 @@ export default function LoginContent() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex-1 text-green-700 border-green-200 hover:bg-green-50"
-                  onClick={() => router.push("/brigade-dashboard")}
+                  className="flex-1 text-gray-700 border-gray-200 hover:bg-gray-50"
+                  onClick={() => router.push("/runwal-dashboard")}
                 >
-                  Resident Demo
+                  Project Demo
                 </Button>
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex-1 text-green-700 border-green-200 hover:bg-green-50"
+                  className="flex-1 text-gray-700 border-gray-200 hover:bg-gray-50"
                   onClick={() => router.push("/admin")}
                 >
                   Officer Demo

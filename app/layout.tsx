@@ -7,13 +7,13 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 
 export const metadata: Metadata = {
-  title: 'Brigade Eco-Club Tracker | Sustainable Living - Brigade Group',
-  description: 'Track and monitor Eco-Club activities across Brigade residential communities. A digital platform for environmental awareness and sustainable lifestyle practices.',
+  title: 'Runwal Realty Eco-Club Tracker | Sustainable Living - Runwal Group',
+  description: 'Track and monitor eco-club activities across Runwal communities. A comprehensive platform for environmental awareness and sustainable lifestyle practices.',
   generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#2e7d32',
+  themeColor: '#1f2937',
 }
 
 export default function RootLayout({
